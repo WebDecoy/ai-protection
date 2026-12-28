@@ -179,5 +179,5 @@ is an integration property, not yet demonstrated differentiation or demand.
 
 The integration follows Next.js's [standard Route Handler APIs](https://nextjs.org/docs/app/getting-started/route-handlers)
 and the AI SDK's [abort handling guidance](https://ai-sdk.dev/docs/troubleshooting/stream-abort-handling).
-Versions pinned for this fixture: Next.js 16.3.6, AI SDK 7.0.117, React 19.3.0.
+Versions pinned for this fixture: Next.js 16.5.3, AI SDK 7.0.117, React 19.3.0.
 No compatibility claim for every Next.js/AI SDK version or other hosting platform.

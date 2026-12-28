@@ -8,13 +8,21 @@ resource authorization.
 
 ## Install
 
-Available in `0.1.0-alpha.5` and later releases:
+The published beta still requires an older MCP peer. To test the patched
+integration, pack this source checkout and install the archive in your app.
+Keep the archive with your app while using this local build.
 
 ```sh
-npm install @webdecoy/ai-protection@0.1.0-beta.0 @modelcontextprotocol/sdk@1.31.0
+# From the SDK checkout
+archive=$(npm pack --silent --pack-destination /absolute/path/to/app)
+cd /absolute/path/to/app
+npm install "./$archive" @modelcontextprotocol/sdk@1.32.3
 ```
 
-Requires Node 22.22.3+ and MCP SDK **1.31.0**. The MCP SDK is an optional peer, so
+For the source setup command, use the [clean installation fixture](examples/mcp-install/README.md)
+to preserve the exact version fields checked by the scaffold.
+
+Requires Node 22.22.3+ and MCP SDK **1.32.3**. The MCP SDK is an optional peer, so
 ordinary request/action SDK installs do not install it. Only `/mcp` imports it.
 TypeScript Node applications also need their usual `@types/node` development
 dependency. Tests exercise MCP protocol **2025-11-25** with the official client.

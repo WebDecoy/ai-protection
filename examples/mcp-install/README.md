@@ -6,11 +6,15 @@ It has no model client, provider credentials or paid fallback. Do not deploy thi
 fixture publicly or use its tokens for real authentication.
 
 From the SDK source checkout, copy it to a fresh directory, then install its pinned
-packages. Substitute your own fresh destination below:
+packages with the SDK packed from this checkout. The registry beta requires
+an older MCP peer. Use `--no-save` to preserve the manifest pins the setup
+command checks. Repeat the archive install after recreating node_modules.
+Substitute your own fresh destination below.
 
 ```sh
 cp -R examples/mcp-install /tmp/my-mcp-sample
-npm install --prefix /tmp/my-mcp-sample --ignore-scripts
+archive=$(npm pack --silent --pack-destination /tmp/my-mcp-sample)
+npm install --prefix /tmp/my-mcp-sample --ignore-scripts --no-save "/tmp/my-mcp-sample/$archive"
 node scripts/setup-mcp.mjs plan /tmp/my-mcp-sample src/options.ts
 node scripts/setup-mcp.mjs apply /tmp/my-mcp-sample src/options.ts
 node scripts/wire-mcp-route.mjs plan /tmp/my-mcp-sample src/server.ts src/webdecoy-mcp.ts

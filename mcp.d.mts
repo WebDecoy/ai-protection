@@ -39,7 +39,7 @@ export interface ProtectedMCPOptions {
 
 /**
  * Stateless Node HTTP handler for a closed MCP tool registry.
- * Requires the optional @modelcontextprotocol/sdk peer (tested/pinned 1.31.0).
+ * Requires the optional @modelcontextprotocol/sdk peer (tested/pinned 1.32.3).
  * Does not wrap existing MCP servers, resources, prompts, tasks or alternate routes.
  */
 export function createProtectedMCPHandler(options: ProtectedMCPOptions):

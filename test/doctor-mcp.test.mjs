@@ -56,10 +56,10 @@ test('detect finds the supported sample layout statically and proposes the next 
 test('detect names unsupported layouts and uncovered servers with remediation',async t=>{
  const cases=[
   [{'package.json':JSON.stringify({type:'module',dependencies:{next:'16.0.0'}}),'app/route.ts':'export {}'},r=>assert.deepEqual(r.layouts.map(l=>[l.layout,l.support]),[['nextjs','separate_contract']])],
-  [{'package.json':JSON.stringify({type:'module',dependencies:{express:'5.0.0','@modelcontextprotocol/sdk':'1.31.0'}}),'src/app.ts':'export {}'},r=>assert.ok(r.unsupported.some(u=>u.layout==='express'&&/protectedMCPHandler/.test(u.remediation)))],
-  [{'package.json':JSON.stringify({dependencies:{'@modelcontextprotocol/sdk':'1.31.0'}}),'src/a.ts':'export {}'},r=>{assert.equal(r.runtime,'node-cjs');assert.deepEqual(r.layouts,[]);assert.ok(r.unsupported.some(u=>u.layout==='commonjs'));}],
+  [{'package.json':JSON.stringify({type:'module',dependencies:{express:'5.0.0','@modelcontextprotocol/sdk':'1.32.3'}}),'src/app.ts':'export {}'},r=>assert.ok(r.unsupported.some(u=>u.layout==='express'&&/protectedMCPHandler/.test(u.remediation)))],
+  [{'package.json':JSON.stringify({dependencies:{'@modelcontextprotocol/sdk':'1.32.3'}}),'src/a.ts':'export {}'},r=>{assert.equal(r.runtime,'node-cjs');assert.deepEqual(r.layouts,[]);assert.ok(r.unsupported.some(u=>u.layout==='commonjs'));}],
   [{'go.mod':'module example.com/app\n','main.go':'package main'},r=>{assert.equal(r.runtime,'go');assert.ok(r.unsupported.some(u=>u.layout==='go'));}],
-  [{'package.json':JSON.stringify({type:'module',dependencies:{'@modelcontextprotocol/sdk':'1.31.0'}}),'src/raw.ts':"import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';\nconst s=new McpServer({name:'x',version:'1'});\n"},r=>{assert.deepEqual(r.candidates.unwrappedMCPServers,['src/raw.ts']);assert.ok(r.unsupported.some(u=>u.layout==='unwrapped_mcp_server'&&u.file==='src/raw.ts'));assert.equal(r.proposed[0].step,'select_options');}],
+  [{'package.json':JSON.stringify({type:'module',dependencies:{'@modelcontextprotocol/sdk':'1.32.3'}}),'src/raw.ts':"import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';\nconst s=new McpServer({name:'x',version:'1'});\n"},r=>{assert.deepEqual(r.candidates.unwrappedMCPServers,['src/raw.ts']);assert.ok(r.unsupported.some(u=>u.layout==='unwrapped_mcp_server'&&u.file==='src/raw.ts'));assert.equal(r.proposed[0].step,'select_options');}],
  ];
  for(const [files,check] of cases)check(await detectMCPProject({project:await project(t,files)}));
  // Dependencies, build output and symlinks are never scanned.
