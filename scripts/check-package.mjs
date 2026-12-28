@@ -14,7 +14,7 @@ try {
   assert.equal(manifest.license,'Apache-2.0','Release license must match owner approval');
   assert.deepEqual(manifest.dependencies??{}, {}, 'Review any new runtime dependencies');
   assert.deepEqual(manifest.optionalDependencies??{}, {}, 'Review any optional dependencies');
-  assert.deepEqual(manifest.peerDependencies, {'@modelcontextprotocol/sdk':'1.31.0'});
+  assert.deepEqual(manifest.peerDependencies, {'@modelcontextprotocol/sdk':'1.32.3'});
   assert.deepEqual(manifest.peerDependenciesMeta, {'@modelcontextprotocol/sdk':{optional:true}});
   assert.equal(manifest.scripts?.install,undefined,'No install-time execution');
   assert.equal(manifest.scripts?.postinstall,undefined,'No install-time execution');
@@ -29,7 +29,7 @@ try {
   process.stdout.write(execFileSync(process.execPath, ['--test',new URL('../test/workers/runtime.test.mjs',import.meta.url).pathname], {cwd:consumer,env:{...process.env,WEBDECOY_WORKERS_PACKAGE_DIR:join(consumer,'node_modules/@webdecoy/ai-protection')},encoding:'utf8'}));
   console.log('Verified packed Workers adapter in workerd.');
   // Test the tarball's transport using a real MCP client, without repository imports.
-  execFileSync('npm',['install','--ignore-scripts','--no-audit','--no-fund','@modelcontextprotocol/sdk@1.31.0','jose@6.2.12','@types/node@22.19.15'],{cwd:consumer,stdio:'pipe'});
+  execFileSync('npm',['install','--ignore-scripts','--no-audit','--no-fund','@modelcontextprotocol/sdk@1.32.3','jose@6.2.12','@types/node@22.19.15'],{cwd:consumer,stdio:'pipe'});
   writeFileSync(join(consumer,'authenticate.mjs'),readFileSync(new URL('../examples/auth0/authenticate.mjs',import.meta.url)));
   const mcpTests=readFileSync(new URL('../examples/mcp/test/server.test.mjs',import.meta.url),'utf8')
     .replace("'../dist/server.js'","'@webdecoy/ai-protection/mcp'")

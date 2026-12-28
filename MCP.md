@@ -11,10 +11,10 @@ resource authorization.
 Available in `0.1.0-alpha.5` and later releases:
 
 ```sh
-npm install @webdecoy/ai-protection@0.1.0-beta.0 @modelcontextprotocol/sdk@1.31.0
+npm install @webdecoy/ai-protection@0.1.0-beta.0 @modelcontextprotocol/sdk@1.32.3
 ```
 
-Requires Node 22.22.3+ and MCP SDK **1.31.0**. The MCP SDK is an optional peer, so
+Requires Node 22.22.3+ and MCP SDK **1.32.3**. The MCP SDK is an optional peer, so
 ordinary request/action SDK installs do not install it. Only `/mcp` imports it.
 TypeScript Node applications also need their usual `@types/node` development
 dependency. Tests exercise MCP protocol **2025-11-25** with the official client.

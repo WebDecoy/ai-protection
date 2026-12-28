@@ -1,6 +1,6 @@
 # Protected MCP tools — TypeScript source integration
 
-A runnable customer-server integration using MCP SDK **1.31.0**, protocol
+A runnable customer-server integration using MCP SDK **1.32.3**, protocol
 **2025-11-25**, and the WebDecoy `/mcp` package entrypoint. No hosted proxy,
 WebDecoy API key, model calls, or paid inference is required for the fixture.
 The MCP SDK is an optional peer; core-only installs do not pull it in.
