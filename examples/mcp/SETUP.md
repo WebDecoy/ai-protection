@@ -26,6 +26,7 @@ node scripts/setup-mcp.mjs rollback /absolute/path/to/app src/mcp-options.ts
 `plan` reads bounded package/source files and prints a proposed addition plus
 metadata checks. Review it first. `apply` requires exact tested dependency pins
 (`@webdecoy/ai-protection@0.1.0-beta.0`, MCP SDK `1.32.3`) and `type: module`.
+Use the [source fixture](../mcp-install/README.md) for this combination until a compatible registry release is available.
 Other dependency ranges are unverified, not automatically upgraded. It creates
 `webdecoy-mcp.ts` beside the selected module using exclusive creation. Repeating
 apply is a no-op when the contents match; an existing different file is untouched.
